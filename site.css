@@ -14,7 +14,8 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+html { scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   font-family: 'Inter', Arial, sans-serif;
@@ -48,8 +49,9 @@ img { max-width: 100%; height: auto; }
   display: inline-block; text-decoration: none; font-weight: 600; font-size: 1rem;
   background: var(--accent); color: #fff; border: 2px solid var(--accent);
   padding: 0.75rem 1.4rem; border-radius: 999px; cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s, box-shadow 0.15s;
 }
+.btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
 .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
 .btn--small { padding: 0.45rem 1rem; font-size: 0.95rem; }
 .btn--ghost { background: transparent; color: var(--accent); }
@@ -58,7 +60,8 @@ img { max-width: 100%; height: auto; }
 .btn--ghost-light:hover { background: #1d3446; border-color: #fafcfd; }
 
 /* top bar */
-.topbar { position: sticky; top: 0; z-index: 10; background: rgba(250, 252, 253, 0.95); border-bottom: 1px solid var(--line); }
+.topbar { position: sticky; top: 0; z-index: 10; background: rgba(250, 252, 253, 0.95); border-bottom: 1px solid var(--line); transition: box-shadow 0.2s, border-color 0.2s; }
+.topbar.is-scrolled { box-shadow: 0 4px 18px rgba(11, 31, 46, 0.08); border-bottom-color: transparent; }
 .topbar__inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .logo { font-family: 'Fredoka', 'Arial Rounded MT Bold', sans-serif; font-weight: 700; font-size: 1.9rem; line-height: 1; color: var(--navy); text-decoration: none; letter-spacing: -0.01em; }
 .logo i { font-style: normal; color: var(--sky); }
@@ -78,7 +81,7 @@ img { max-width: 100%; height: auto; }
 .stats { background: var(--navy); color: #c9d6e0; padding: 2.5rem 0; }
 .stats__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
 .stats__list strong { display: block; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 2.4rem; color: #fafcfd; line-height: 1.1; }
-.stats__list span { font-size: 0.95rem; }
+.stats__list li > span { font-size: 0.95rem; }
 
 /* cards */
 .cards { display: grid; gap: 1.25rem; }
@@ -152,7 +155,7 @@ img { max-width: 100%; height: auto; }
 .stats__list li { text-align: center; padding: 0 1rem; border-left: 1px solid var(--sky-line); }
 .stats__list li:first-child { border-left: none; }
 .stats__list strong { color: var(--accent); font-size: 2.8rem; }
-.stats__list span { display: block; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--body); margin-top: 0.35rem; }
+.stats__list li > span { display: block; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--body); margin-top: 0.35rem; }
 
 /* impact & results */
 .section--sky { background: var(--sky-tint); }
@@ -218,3 +221,70 @@ img { max-width: 100%; height: auto; }
   .head h2 { white-space: normal; }
 }
 .section--sky .note { color: #4f6476; }
+
+/* loop diagram (machine learning case study) */
+.loop { margin: 1.75rem 0 0; padding: 1.5rem 1.25rem 2rem; background: var(--sky-tint); border: 1px solid var(--sky-line); border-radius: var(--radius); }
+.loop__steps { --gap: 1.5rem; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); counter-reset: loop; }
+.loop__steps li { position: relative; counter-increment: loop; text-align: center; background: #fff; border: 1px solid var(--sky-line); border-radius: 12px; padding: 0.75rem 0.9rem; }
+.loop__steps li::before { content: counter(loop); display: block; font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; color: var(--accent); }
+.loop__steps li:not(:last-child)::after { content: ""; position: absolute; top: 50%; left: 100%; width: calc(var(--gap) + 1px); height: 2px; background: var(--accent); transform-origin: left; }
+.loop__steps b { display: block; color: var(--ink); font-size: 0.95rem; }
+.loop__steps span { display: block; font-size: 0.8rem; line-height: 1.4; margin-top: 0.15rem; }
+.loop__return { position: relative; height: 1.9rem; margin: 0.6rem 12.5% 0; }
+.loop__return::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--accent); border-top: 0; border-radius: 0 0 14px 14px; }
+.loop__return::before { content: ""; position: absolute; left: -7px; top: -8px; border: 6px solid transparent; border-top: 0; border-bottom: 8px solid var(--accent); }
+.loop__return span { position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 50%); width: max-content; max-width: 90%; text-align: center; background: var(--sky-tint); padding: 0 0.6rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); z-index: 1; }
+@media (max-width: 720px) {
+  .loop { padding: 1rem 0.75rem 1.75rem; }
+  .loop__steps { --gap: 0.6rem; }
+  .loop__steps li { padding: 0.5rem 0.2rem; }
+  .loop__steps b { font-size: 0.78rem; }
+  .loop__steps span { display: none; }
+  .loop__return span { font-size: 0.68rem; letter-spacing: 0.05em; max-width: none; white-space: nowrap; }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+[data-count] { font-variant-numeric: tabular-nums; }
+
+/* ---------- motion: only when html.motion is set (visitor allows motion, motion.js ran) ---------- */
+
+/* 1 + 2: blocks rise into view once; groups follow one after another, capped at 0.4s */
+.motion [data-reveal],
+.motion [data-reveal-stagger] > * {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+}
+.motion [data-reveal-stagger] > * { transition-delay: calc(min(var(--i, 0), 5) * 80ms); }
+.motion [data-reveal].is-visible,
+.motion [data-reveal-stagger].is-visible > * { opacity: 1; transform: none; }
+
+/* chart bars grow once their results card is in view */
+.motion .bar i, .motion .hbar i { transform: scaleX(0); transform-origin: left; transition: transform 0.8s ease-out 0.3s; }
+.motion .col i { transform: scaleY(0); transform-origin: bottom; transition: transform 0.8s ease-out 0.3s; }
+.motion .impact.is-visible .bar i,
+.motion .impact.is-visible .hbar i,
+.motion .impact.is-visible .col i { transform: none; }
+
+/* 3: numbers stay hidden until motion.js has swapped in the counting copy */
+.motion [data-count]:not(.is-ready) { visibility: hidden; }
+
+/* 4: buttons and menu links respond to hover and keyboard focus */
+.motion .btn:hover, .motion .btn:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(11, 106, 166, 0.22); }
+.motion .btn:active { transform: none; box-shadow: none; }
+.motion .menu a:not(.btn) { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 0.2s ease-out, color 0.15s; }
+.motion .menu a:not(.btn):hover, .motion .menu a:not(.btn):focus-visible { background-size: 100% 2px; }
+
+/* 6: loop diagram draws itself once: steps, arrows, then the return line */
+.motion .loop__steps li { opacity: 0; transform: translateY(12px); transition: opacity 0.35s ease-out, transform 0.35s ease-out; transition-delay: calc(var(--n, 0) * 180ms); }
+.motion .loop__steps li:nth-child(2) { --n: 1; }
+.motion .loop__steps li:nth-child(3) { --n: 2; }
+.motion .loop__steps li:nth-child(4) { --n: 3; }
+.motion .loop__steps li::after { transform: scaleX(0); transition: transform 0.25s ease-out; transition-delay: calc(var(--n, 0) * 180ms + 180ms); }
+.motion .loop__return::after { clip-path: inset(0 0 0 100%); transition: clip-path 0.5s ease-in-out 0.85s; }
+.motion .loop__return::before, .motion .loop__return span { opacity: 0; transition: opacity 0.3s ease-out 1.3s; }
+.motion .loop.is-visible .loop__steps li { opacity: 1; transform: none; }
+.motion .loop.is-visible .loop__steps li::after { transform: none; }
+.motion .loop.is-visible .loop__return::after { clip-path: inset(0); }
+.motion .loop.is-visible .loop__return::before,
+.motion .loop.is-visible .loop__return span { opacity: 1; }

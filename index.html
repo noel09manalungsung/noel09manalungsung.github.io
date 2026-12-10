@@ -13,6 +13,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="site.css" />
+    <script>
+      // Hidden start states in site.css apply only under html.motion. Set it only when the
+      // visitor allows motion, and drop it if motion.js has not run within 3 seconds.
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.classList.add('motion');
+        setTimeout(() => { if (!window.motionReady) document.documentElement.classList.remove('motion'); }, 3000);
+      }
+    </script>
+    <script src="motion.js" defer></script>
   </head>
   <body>
     <header class="topbar">
@@ -49,18 +58,18 @@
       <section class="stats" aria-label="Key numbers">
         <div class="wrap">
           <ul class="stats__list">
-            <li><strong>10+</strong><span>years in IT, data &amp; systems</span></li>
-            <li><strong>~80%</strong><span>of my manual work automated</span></li>
-            <li><strong>151K</strong><span>leads collected &amp; verified in 2026</span></li>
-            <li><strong>2,215</strong><span>real replies in 2026</span></li>
+            <li><strong data-count>10+</strong><span>years in IT, data &amp; systems</span></li>
+            <li><strong data-count>~80%</strong><span>of my manual work automated</span></li>
+            <li><strong data-count>151K</strong><span>leads collected &amp; verified in 2026</span></li>
+            <li><strong data-count>2,215</strong><span>real replies in 2026</span></li>
           </ul>
         </div>
       </section>
 
       <section id="services" class="section">
         <div class="wrap">
-          <div class="head"><span class="num">01</span><h2>What I do</h2></div>
-          <div class="cards cards--3">
+          <div class="head" data-reveal><span class="num">01</span><h2>What I do</h2></div>
+          <div class="cards cards--3" data-reveal-stagger>
             <article class="card">
               <h3>Automation &amp; AI integrations</h3>
               <p>Make.com, APIs and Claude connecting the tools a team already uses, with AI steps where someone used to read, sort or decide by hand.</p>
@@ -74,16 +83,16 @@
               <p>Market and company research done with AI, and self-improving loops that test options, score them on real results and keep what works.</p>
             </article>
           </div>
-          <p class="also">Also: IT support and systems set-up, web development, email outreach and campaign automation, digital marketing, graphic design and video.</p>
+          <p class="also" data-reveal>Also: IT support and systems set-up, web development, email outreach and campaign automation, digital marketing, graphic design and video.</p>
         </div>
       </section>
 
       <section id="impact" class="section section--sky">
         <div class="wrap">
-          <div class="head"><span class="num">02</span><h2>Impact &amp; results</h2></div>
-          <div class="impact">
+          <div class="head" data-reveal><span class="num">02</span><h2>Impact &amp; results</h2></div>
+          <div class="impact" data-reveal-stagger>
             <article class="metric">
-              <p class="metric__big">~80%</p>
+              <p class="metric__big" data-count>~80%</p>
               <p class="metric__label">Manual work automated</p>
               <p>My own job, rebuilt as systems. What used to be done by hand now runs on its own:</p>
               <div class="viz">
@@ -114,7 +123,7 @@
             </article>
 
             <article class="metric">
-              <p class="metric__big">2.8&times;</p>
+              <p class="metric__big" data-count>2.8&times;</p>
               <p class="metric__label">More real replies</p>
               <p>Real replies from people, not auto-replies, once the data and research work was automated.</p>
               <div class="viz">
@@ -127,7 +136,7 @@
             </article>
 
             <article class="metric">
-              <p class="metric__big">3.8&times;</p>
+              <p class="metric__big" data-count>3.8&times;</p>
               <p class="metric__label">Outreach volume</p>
               <p>More output with the same team, because the data and research work runs on its own.</p>
               <div class="viz">
@@ -140,7 +149,7 @@
             </article>
 
             <article class="metric">
-              <p class="metric__big">151K</p>
+              <p class="metric__big" data-count>151K</p>
               <p class="metric__label">Leads processed</p>
               <p>Every lead collected, checked and verified before it reaches a campaign.</p>
               <div class="viz">
@@ -159,15 +168,15 @@
               </div>
             </article>
           </div>
-          <p class="note">2025 vs 1 Jan &ndash; 9 Dec 2026, for an engineering services company. ~80% is my own estimate of the manual tasks now automated.</p>
+          <p class="note" data-reveal>2025 vs 1 Jan &ndash; 9 Dec 2026, for an engineering services company. ~80% is my own estimate of the manual tasks now automated.</p>
         </div>
       </section>
 
       <section id="work" class="section section--tint">
         <div class="wrap">
-          <div class="head"><span class="num">03</span><h2>Selected work</h2></div>
+          <div class="head" data-reveal><span class="num">03</span><h2>Selected work</h2></div>
 
-          <article class="case">
+          <article class="case" data-reveal>
             <div class="case__head">
               <h3>From scattered data sources to a verified lead pipeline, at scale</h3>
               <p class="tags"><span>Data collection</span><span>Automation</span><span>AI</span></p>
@@ -180,7 +189,7 @@
             </dl>
           </article>
 
-          <article class="case">
+          <article class="case" data-reveal>
             <div class="case__head">
               <h3>A machine learning loop that tests and improves itself</h3>
               <p class="tags"><span>Machine learning</span><span>AI</span><span>Automation</span></p>
@@ -191,9 +200,18 @@
               <div><dt>What I built</dt><dd>An autonomous experiment loop based on Andrej Karpathy&rsquo;s <i>autoresearch</i>, run with Claude and applied first to outreach campaigns. Each round writes new subject lines, body text and send times, sends A against B to real recipients, scores them on actual replies, keeps the winner and starts the next round.</dd></div>
               <div><dt>Result</dt><dd>Scored on real replies, not AI guesses. Campaign-level figures coming soon.</dd></div>
             </dl>
+            <figure class="loop" data-loop>
+              <ol class="loop__steps">
+                <li><b>Write</b><span>new subject lines, body text and send times</span></li>
+                <li><b>Send A/B</b><span>A against B, to real recipients</span></li>
+                <li><b>Score</b><span>on actual replies</span></li>
+                <li><b>Keep</b><span>the winner</span></li>
+              </ol>
+              <p class="loop__return"><span>Repeat with the winner</span></p>
+            </figure>
           </article>
 
-          <article class="case">
+          <article class="case" data-reveal>
             <div class="case__head">
               <h3>Make.com and AI integrations</h3>
               <p class="tags"><span>Automation</span><span>AI</span></p>
@@ -204,8 +222,8 @@
             </dl>
           </article>
 
-          <h3 class="sub">More projects</h3>
-          <ul class="mini">
+          <h3 class="sub" data-reveal>More projects</h3>
+          <ul class="mini" data-reveal>
             <li><b>AI market research.</b> Target markets and companies researched, sorted into categories with a confidence score and a reason, and turned into search lists.</li>
             <li><b>CRM clean-up.</b> Company and project names cleaned into short brand names, with a review file before anything changes in the CRM.</li>
             <li><b>Job-title sorting.</b> Every lead tagged by role group and outreach priority.</li>
@@ -219,9 +237,9 @@
 
       <section id="process" class="section">
         <div class="wrap">
-          <div class="head"><span class="num">04</span><h2>How I work</h2></div>
-          <p class="intro">My degree, IT specialised in Technical Service Management, is about designing, implementing and supporting systems for the organisations that use them. Today those systems are AI automations, so I don&rsquo;t stop at building them: I take the whole move from manual to AI-powered.</p>
-          <ol class="steps">
+          <div class="head" data-reveal><span class="num">04</span><h2>How I work</h2></div>
+          <p class="intro" data-reveal>My degree, IT specialised in Technical Service Management, is about designing, implementing and supporting systems for the organisations that use them. Today those systems are AI automations, so I don&rsquo;t stop at building them: I take the whole move from manual to AI-powered.</p>
+          <ol class="steps" data-reveal-stagger>
             <li><h3>Assess</h3><p>Map the manual work, the systems in use and what it costs in hours.</p></li>
             <li><h3>Design</h3><p>Choose what to automate first, and how success will be measured.</p></li>
             <li><h3>Implement</h3><p>Build the AI workflows, integrations and data pipelines, and connect them to existing tools.</p></li>
@@ -233,10 +251,10 @@
 
       <section id="experience" class="section section--tint">
         <div class="wrap">
-          <div class="head"><span class="num">05</span><h2>Experience</h2></div>
-          <p class="intro">Every role I&rsquo;ve had sits inside one IT discipline: technical service management. I started by supporting systems, then managed data, and now design and implement automated systems for businesses.</p>
-          <h3 class="sub sub--first">Now: systems, data and automation</h3>
-          <ol class="timeline">
+          <div class="head" data-reveal><span class="num">05</span><h2>Experience</h2></div>
+          <p class="intro" data-reveal>Every role I&rsquo;ve had sits inside one IT discipline: technical service management. I started by supporting systems, then managed data, and now design and implement automated systems for businesses.</p>
+          <h3 class="sub sub--first" data-reveal>Now: systems, data and automation</h3>
+          <ol class="timeline" data-reveal-stagger>
             <li>
               <p class="when">Nov 2025 &ndash; present</p>
               <h3>Data Manager / Digital Marketing Executive</h3>
@@ -259,8 +277,8 @@
               <p class="tags"><span>Software development</span><span>Product management</span></p>
             </li>
           </ol>
-          <h3 class="sub">Before: technical support, data and client work</h3>
-          <ol class="timeline">
+          <h3 class="sub" data-reveal>Before: technical support, data and client work</h3>
+          <ol class="timeline" data-reveal-stagger>
             <li>
               <p class="when">Mar 2023 &ndash; Mar 2025</p>
               <h3>IT Support Specialist</h3>
@@ -304,10 +322,10 @@
               <p class="tags"><span>IT infrastructure</span><span>Networking</span><span>Operations</span></p>
             </li>
           </ol>
-          <p class="edu"><b>Education:</b> BS Information Technology, specialised in Technical Service Management, Tarlac State University. Designing, implementing and supporting computer-based systems, across software, web, data and IT infrastructure.</p>
+          <p class="edu" data-reveal><b>Education:</b> BS Information Technology, specialised in Technical Service Management, Tarlac State University. Designing, implementing and supporting computer-based systems, across software, web, data and IT infrastructure.</p>
 
-          <h3 class="sub">Skills</h3>
-          <div class="skills">
+          <h3 class="sub" data-reveal>Skills</h3>
+          <div class="skills" data-reveal-stagger>
             <div><h4>Automation &amp; AI integration</h4><p>Claude &middot; Make.com &middot; APIs &middot; AI agents and testing loops</p></div>
             <div><h4>Data management &amp; reporting</h4><p>Google Sheets &amp; Apps Script &middot; Excel &middot; CRM data &middot; Apollo &middot; LinkedIn Sales Navigator &middot; enrichment and verification tools</p></div>
             <div><h4>Web &amp; software development</h4><p>HTML &middot; CSS &middot; JavaScript &middot; GitHub &middot; Chrome extensions</p></div>
@@ -319,7 +337,7 @@
       </section>
 
       <section class="section creative">
-        <div class="wrap creative__inner">
+        <div class="wrap creative__inner" data-reveal>
           <div>
             <h2>I also design and edit video</h2>
             <p>Logos, marketing graphics, short-form video and web pages.</p>
@@ -329,9 +347,9 @@
       </section>
 
       <section id="contact" class="section section--dark">
-        <div class="wrap contact">
+        <div class="wrap contact" data-reveal-stagger>
           <div>
-            <div class="head head--dark"><span class="num">06</span><h2>Let&rsquo;s talk</h2></div>
+            <div class="head head--dark" data-reveal><span class="num">06</span><h2>Let&rsquo;s talk</h2></div>
             <p>Have work your team still does by hand? Tell me about it, and I&rsquo;ll tell you honestly what AI can and can&rsquo;t take over.</p>
             <div class="contact__links">
               <a href="https://www.linkedin.com/in/noel-manalungsung-57a7642a1/" target="_blank" rel="noopener" class="btn">LinkedIn</a>
